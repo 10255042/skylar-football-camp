@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>足球英文夏令營 Kick &amp; Speak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style id="css">
+/* VOICE: friendly, bright, clear for kids, calm for parents
+   IDEA: a soccer pitch: grass-green bands, white lines, sunny-yellow buttons
+   PICTURE: the class plan and word cards are the working pictures
+   COLOUR and TYPE: grass #1F8A4C, sun #FFC233, navy ink; Noto Sans TC with Baloo 2 / Nunito for English
+   LAYOUT: full-width bands, 1200px content, every Chinese line paired with its English line */
+:root{color-scheme:light;--g:#1F8A4C;--gd:#16673A;--gl:#E6F4EA;--y:#FFC233;--yl:#FFF4D6;--n:#13233A;--m:#4A5A6E;--l:#E2EBDD;--bg:#F7FBF4;--b:#2F6FC7;--bl:#E8F0FB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--n);font:16px/1.55 'Noto Sans TC',sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.en{font-family:'Nunito',sans-serif;font-weight:600;color:var(--m)}
+.disp{font-family:'Baloo 2',sans-serif;font-weight:800}
+.bi{display:flex;flex-direction:column;gap:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.in{max-width:1200px;margin:0 auto;padding-inline:32px}
+.wrap{max-width:1200px;margin:0 auto;padding:64px 32px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.k{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:var(--g)}
+.h2{margin:0;font-size:32px;font-weight:900;line-height:1.3}
+.card{background:#fff;border:1px solid var(--l);border-radius:20px}
+.pad{padding:24px}
+.g2,.g3,.g4,.g5,.g6{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tag{align-self:flex-start;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px}
+.tg{background:var(--gl);color:var(--gd)}.tb{background:var(--bl);color:#1F4F94}.ty{background:var(--yl);color:#8A5A00}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:8px 30px;border-radius:999px;line-height:1.3;border:2px solid transparent}
+.btn b{font-size:18px;font-weight:900}.btn small{font-family:'Nunito',sans-serif;font-weight:700;font-size:13px}
+.by{background:var(--y);color:var(--n)}.bo{border-color:#fff;color:#fff}.bn{background:var(--n);color:#fff}.bg{border-color:var(--g);color:var(--g);background:#fff}
+.eb{display:none;flex:none;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid #C8D6C2;background:#fff;color:var(--n);font-size:12px;font-weight:700;cursor:pointer;line-height:1}
+.eb svg{width:13px;height:13px}
+body.admin .eb{display:inline-flex}
+.editing .eb{background:var(--b);border-color:var(--b);color:#fff}
+.editing [data-k]{outline:1.5px dashed var(--b);outline-offset:2px;border-radius:4px;cursor:text;background:rgba(47,111,199,.07)}
+.dark.editing [data-k]{outline-color:#fff;background:rgba(255,255,255,.12)}
+.eo{display:none}.editing .eo{display:flex}
+.eo{flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-top:8px}
+.spk{flex:none;width:40px;height:40px;border-radius:999px;border:none;background:var(--y);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.no-tts .spk{display:none}
+/* header */
+.top{background:var(--gd);color:#fff}
+.top .in{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 20px;font-size:13px}
+.top a{display:flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif;font-weight:700;min-height:32px}
+.top .eb{height:26px}
+header.main{background:#fff}
+header.main .in{padding-block:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 8px}
+.logo{display:flex;align-items:center;gap:12px}
+.su{margin-left:auto}
+.navbar{position:sticky;top:0;z-index:15;background:#fff;border-top:1px solid var(--l);border-bottom:1px solid var(--l);box-shadow:0 2px 8px rgba(19,35,58,.06)}
+.nav{display:flex;gap:6px;padding-block:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav .nl{flex:none;min-width:112px;scroll-snap-align:start}
+.nl{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:4px 10px;border-radius:12px;line-height:1.3}
+.nl b{font-size:15px}.nl small{font-family:'Nunito',sans-serif;font-weight:600;font-size:12px;color:var(--m)}
+.nl:hover{background:var(--bg)}.nl.on{background:var(--gl);color:var(--g)}.nl.on small{color:var(--g)}
+.su{background:var(--y);border-radius:14px;padding:4px 18px;margin-left:4px}.su small{color:var(--n)}
+/* hero */
+.hero{background:var(--g);color:#fff}
+.hero .in{position:relative;padding-block:48px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.hero h1{margin:0;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.15}
+.hero .disp{font-size:clamp(24px,3.2vw,34px);color:#FFE7A3;line-height:1.2}
+.hero .en{color:#E6F4EA}
+.hero .eb{position:absolute;top:14px;right:32px}
+header.main .su{margin-left:auto}
+.hero h1,.hero .disp,.hero p{white-space:pre}
+.tr,.tr *,.wl *{white-space:nowrap}
+.bring .bi>*{white-space:nowrap}
+/* pieces */
+.fact .lbl{font-size:14px;font-weight:700;color:var(--m)}
+.big{font-size:22px;font-weight:900}
+.gain{display:flex;flex-direction:column;gap:6px}.gain .gt{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}.gain .one,.gain .gt{white-space:nowrap}
+.gain.safe{border-color:#BFE0CA;background:#F2F9F4}
+.flow.hot{background:var(--yl);border-color:#FFE08A}
+.time{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;color:var(--g)}.hot .time{color:#8A5A00}
+.wc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px}
+.wc .disp{font-size:28px;line-height:1.1}
+.plan{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:16px}
+.wk{background:var(--n);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cl{padding:20px;display:flex;flex-direction:column;gap:6px}
+.cl.hot{background:var(--yl);border-color:#FFE08A}
+.chips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.chip{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:8px 4px;border-radius:14px;border:2px solid #C8D6C2;background:#fff;color:var(--n)}
+.chip[aria-pressed=true]{background:var(--n);border-color:var(--n);color:#fff}
+.wl{display:grid;grid-template-columns:28px minmax(0,1.35fr) minmax(0,1fr) 40px;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--l)}
+.sn{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:80px;padding:12px 0;border-bottom:1px solid var(--l)}
+.tr:last-child{border-bottom:0}
+.tr .v{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;font-weight:900}
+details.card summary{list-style:none;cursor:pointer;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:'+';font-size:26px;color:var(--g);flex:none}
+details[open].card summary::after{content:'−'}
+.band{border-radius:28px;padding:36px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+footer{background:var(--n);color:#D5DEE8;margin-top:80px}
+footer .in{padding-block:40px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.pre{white-space:pre-line}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.inc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bring,.fold{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(19,35,58,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg{background:#fff;border-radius:24px;padding:28px;width:100%;max-width:420px;margin:0}
+.pin{width:100%;height:56px;font:700 24px 'Nunito',sans-serif;letter-spacing:.3em;text-align:center;border:2px solid #C8D6C2;border-radius:14px;color:var(--n)}
+.err{color:#B3261E;font-weight:700;font-size:14px;min-height:22px}
+.gdlg{max-width:760px;max-height:88vh;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.ghd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--l);background:#fff}
+.gx{flex:none;width:40px;height:40px;border-radius:999px;border:1.5px solid #C8D6C2;background:#fff;color:var(--n);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gbody{padding:0 24px 8px;overflow-y:auto;overscroll-behavior:contain}
+.gs{padding:20px 0;border-bottom:1px solid var(--l)}.gs:last-child{border-bottom:0}
+.gh{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.gn{flex:none;width:36px;height:36px;border-radius:999px;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:16px}
+.gs ul{margin:0;padding:0 0 0 48px;display:flex;flex-direction:column;gap:10px}
+.gs li{line-height:1.6}
+@media(max-width:760px){header.main .in{gap:12px}.nav{scroll-padding-inline:20px}.nav .nl{min-width:104px}
+.hero .eb{right:20px}
+.hero h1{font-size:min(40px,10vw)}.hero p{font-size:17px!important}.hero p.en{font-size:15px!important}
+.hbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}.hbtn .btn{padding:8px 12px;min-width:0}
+.tr{flex-direction:column;align-items:flex-start;gap:6px;min-height:0}.tr .v{align-items:flex-start;text-align:left}}
+@media(max-width:560px){.gs ul{padding-left:20px}.ghd,.gbody{padding-inline:18px}.gov{padding:12px}.gdlg{max-height:92vh}body.admin .top .flw{display:none}.top .in{gap:8px 14px}.hd{flex-wrap:nowrap!important}.h2{font-size:min(26px,6.2vw)!important;white-space:nowrap}
+.grp{padding:20px!important}.wl{gap:8px;grid-template-columns:22px minmax(0,1.4fr) minmax(0,1fr) 36px}.wl .disp[data-k]{font-size:20px!important}.grp .tag{font-size:17px!important;padding:6px 14px!important}}
+@media(max-width:900px){.inc{grid-template-columns:repeat(3,minmax(0,1fr))}.g4,.g5,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.plan .hdr{display:none}.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:560px){.inc,.bring,.fold{grid-template-columns:repeat(2,minmax(0,1fr))}.tr{min-height:0}.wrap{padding:48px 20px 0}.in{padding-inline:20px}.g4,.g5,.g6{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.band{padding:28px 24px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* christmas */
+.hero{position:relative;overflow:hidden}
+.hero .in{z-index:1}
+.snow{position:absolute;inset:-200px 0 0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#fff 0 2px,transparent 2.5px),radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff 0 2.5px,transparent 3px);background-size:170px 170px,110px 110px,240px 240px;background-position:10px 20px,60px 80px,130px 40px;animation:snow 14s linear infinite}
+.snow.s2{opacity:.35;background-size:90px 90px,140px 140px,200px 200px;background-position:30px 50px,100px 10px,0 120px;animation-duration:22s}
+@keyframes snow{to{transform:translateY(200px)}}
+.drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;pointer-events:none}
+.xmas .hero .in{padding-bottom:64px}
+.trees{position:absolute;right:56px;bottom:22px;width:250px;height:170px;pointer-events:none}
+.xpill{display:inline-flex;align-items:center;gap:8px;background:#C8102E;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.xg{color:#FFC233;font-weight:700}
+.xmas .navbar{border-bottom:0}
+.xmas .navbar::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5px;background:repeating-linear-gradient(-45deg,#C8102E 0 9px,#fff 9px 18px)}
+.sstat{padding-left:32px;border-left:1px solid var(--l)}
+.sstat>*{white-space:nowrap}
+.tnote{margin:-8px 0 20px;font-size:15px;color:var(--m)}
+@media(max-width:900px){.trees{display:none}}
+@media(max-width:760px){.sstat{flex:1 1 100%;padding:14px 0 0;border-left:0;border-top:1px solid var(--l)}}
+@media(max-width:560px){.rtag{display:flex;flex-direction:column;border-radius:12px;gap:2px;padding:6px 12px}details.card summary .bi{font-size:16px!important}details.card summary .en{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.snow{animation:none}}
+
+/* compact layout */
+.fact{display:flex;flex-direction:column;gap:6px}
+.acc{padding:24px}.acch{display:flex;flex-direction:column;align-items:flex-start;gap:6px;outline-offset:4px}
+.gz{font-size:22px;font-weight:900}.ge{font-weight:700;font-size:17px;color:var(--g)}.ged{font-size:14px}
+.chev{display:none}.accb{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.seg{display:none}
+@media(max-width:760px){
+.wrap{padding-top:40px}.hd{margin-bottom:16px}
+.hero .in{padding-block:32px}.xmas .hero .in{padding-bottom:52px}
+.facts{display:flex;flex-direction:column;gap:8px}.fact{flex-direction:row;justify-content:space-between;align-items:center;padding:14px 16px}.fact .fv{align-items:flex-end;text-align:right}.fact .big{font-size:17px}.fact *{white-space:nowrap}
+.accs{gap:8px}.acc{padding:0}.acch{flex-direction:row;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}.gi{width:26px;height:26px;flex:none}
+.acc .gt{margin:0;flex:1;gap:8px}.gz{font-size:17px}.ge{font-size:14px}
+.chev{display:block;flex:none;color:var(--m);transition:transform .2s}.acc.open .chev{transform:rotate(180deg)}
+.accb{display:none;margin:0;padding:0 16px 14px}.acc.open .accb,.editing .accb{display:flex}.accb .one{font-size:15px}.accb .ged{font-size:13px}
+.sw{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-32px;padding-inline:32px;scroll-padding-inline:32px}
+.sw::-webkit-scrollbar{display:none}.sw>*{flex:0 0 100%;scroll-snap-align:start;min-width:0}.sw.cards>*{flex-basis:80%}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;background:#fff;border:1px solid var(--l);border-radius:14px;margin-bottom:14px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--n);cursor:pointer;min-height:48px;line-height:1.3}
+.seg b{font-size:15px}.seg small{font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;color:var(--m)}
+.seg [aria-selected=true]{background:var(--n);color:#fff}.seg [aria-selected=true] small{color:#D5DEE8}
+}
+@media(max-width:560px){
+.wrap{padding-top:36px}
+.sw{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+.bring>div{min-height:72px!important;padding:10px 8px!important}.bring .disp{font-size:18px!important}
+.inc{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.inc>div{padding:12px 4px!important}.inc>div>span:first-child{font-size:15px!important}.inc .en{font-size:12px!important}
+}
+
+.plan .wrow{display:contents}
+.accb .pre{white-space:pre-line;line-height:1.6}
+@media(max-width:900px){.plan.sw .wrow{display:flex;flex-direction:column;gap:12px}}
+@media(max-width:760px){.seg:has(button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.plan.sw .hdr{display:none}}
+
+.band p,.anote span{white-space:pre}
+.stepd{white-space:nowrap}
+@media(max-width:760px){footer{margin-top:48px}}
+@media(max-width:760px){.band p{font-size:15px}.band p.en{font-size:14px!important}.sw.cards>*{flex-basis:86%}[data-sec="rules.steps"] .sw>.card{padding:20px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="site-data" type="application/json">{"social":{"ig":"https://www.instagram.com/","th":"https://www.threads.net/"},"formUrl":"https://","home":{"title":{"zh":"足球英文夏令營","en":"Kick & Speak\nSoccer English Camp"},"cta1":{"zh":"我要報名","en":"Sign Up"},"cta2":{"zh":"看行事曆","en":"See Calendar"},"facts":[{"k":{"zh":"適合年齡","en":"Ages"},"v":{"zh":"5–10 歲","en":"Ages 5–10"}},{"k":{"zh":"本期日期","en":"Session"},"v":{"zh":"［月份］・一個月","en":"[Month] · 1 month"}},{"k":{"zh":"上課時間","en":"Class Time"},"v":{"zh":"週一三五 9:00–12:00","en":"Mon · Wed · Fri 9–12"}},{"k":{"zh":"每期名額","en":"Spots"},"v":{"zh":"［16］人","en":"[number] kids"}}],"parents":[{"t":{"zh":"安全器材","en":"Safe Equipment"},"d":{"zh":"使用適合孩子年齡的安全器材。","en":"Age-appropriate, child-safe gear."}},{"t":{"zh":"全程看顧","en":"Always Watching"},"d":{"zh":"教練全程看顧，隨時注意安全。","en":"Coaches keep an eye on every child."}},{"t":{"zh":"基礎急救","en":"First Aid Ready"},"d":{"zh":"備有急救用品，能做基礎傷口處理。","en":"First-aid kit and basic care on hand."}},{"t":{"zh":"雙師資帶班","en":"Two Teachers"},"d":{"zh":"足球教練＋英文老師共同授課。","en":"A soccer coach and an English teacher."}},{"t":{"zh":"營養與補水","en":"Snacks & Water"},"d":{"zh":"固定喝水與點心時間，補充營養。","en":"Set water and snack breaks every class."}},{"t":{"zh":"學習回報","en":"Class Updates"},"d":{"zh":"課後在 LINE 分享當天的單字。","en":"We share each day’s words on LINE."}}],"band":{"t":{"zh":"名額有限，歡迎報名！","en":"Limited spots — sign up now!"},"d":{"zh":"每堂 400 元 × 12 堂＋材料費 500 元\n＝每期 5,300 元","en":"NT$400 × 12 classes + NT$500 materials\n= NT$5,300 per session"}},"gain":[{"t":{"zh":"運動","en":"Exercise"},"d":{"zh":"每週三個早上，動起來更健康。","en":"Three active mornings every week."}},{"t":{"zh":"足球技術","en":"Soccer Skills"},"d":{"zh":"控球、傳球、射門，一步步學。","en":"Dribbling, passing and shooting."}},{"t":{"zh":"英文對話","en":"English Talk"},"d":{"zh":"在球場上自然開口說英文。","en":"Real English, spoken on the field."}},{"t":{"zh":"團隊合作","en":"Teamwork"},"d":{"zh":"學會輪流、溝通、互相加油。","en":"Taking turns, cheering each other on."}},{"t":{"zh":"美好回憶","en":"Great Memories"},"d":{"zh":"和新朋友一起留下難忘的夏天。","en":"A summer to remember with new friends."}},{"t":{"zh":"安心照顧","en":"Care You Can Trust"},"d":{"zh":"家長上班時，我們用心照顧孩子。","en":"We look after your kids while you work."}}]},"calendar":{"sub":{"zh":"一個月一期，每週一、三、五上課，\n共 12 堂。","en":"One month per session —\nclasses every Mon, Wed and Fri,\n12 in total."},"session":{"name":{"zh":"第一期","en":"Session 1"},"status":{"zh":"報名中","en":"Open"},"range":{"zh":"2027/7/5（一）– 7/30（五）","en":"Jul 5 – Jul 30, 2027"},"stats":[{"k":{"zh":"上課時間","en":"Class Time"},"v":{"zh":"一、三、五 09:00–12:00","en":"Mon · Wed · Fri 09–12"}},{"k":{"zh":"堂數","en":"Classes"},"v":{"zh":"共 12 堂","en":"12 in total"}},{"k":{"zh":"剩餘名額","en":"Spots Left"},"v":{"zh":"［16］","en":"[16]"}}]},"weeks":[{"theme":"Hello & Safety","classes":[{"date":"［2027-07-05］","en":"Hello & Safety","zh":"打招呼＋安全規則"},{"date":"［2027-07-07］","en":"Body & Gear","zh":"身體部位＋裝備"},{"date":"［2027-07-09］","en":"Kick & Control","zh":"踢球＋控球"}]},{"theme":"Pass & Shoot","classes":[{"date":"［2027-07-12］","en":"Cones & Directions","zh":"角錐＋方向"},{"date":"［2027-07-14］","en":"Pass It!","zh":"傳球練習"},{"date":"［2027-07-16］","en":"Shoot & Score","zh":"射門＋得分"}]},{"theme":"Team & Rules","classes":[{"date":"［2027-07-19］","en":"Teamwork","zh":"團隊合作＋防守"},{"date":"［2027-07-21］","en":"Game Rules","zh":"比賽規則"},{"date":"［2027-07-23］","en":"Referee & Positions","zh":"裁判＋球員位置"}]},{"theme":"Big Match Prep","classes":[{"date":"［2027-07-26］","en":"Team Practice","zh":"分隊練習"},{"date":"［2027-07-28］","en":"Practice Match","zh":"模擬比賽"},{"date":"［2027-07-30］","en":"Big Match & Graduation","zh":"大比賽＋結業式"}]}],"info":[{"t":{"zh":"定點集合","en":"Meeting Point"},"d":{"zh":"08:45–09:00 於［集合地點］集合\n12:00–12:15 回到集合地點接回","en":"Meet at [meeting point] 08:45–09:00\nPick up there 12:00–12:15"}},{"t":{"zh":"雨天備案","en":"Rain Plan"},"d":{"zh":"改至［室內場地］上課，當天 07:30 前於 LINE 公告。","en":"Class moves to [indoor venue]; we post on LINE by 07:30."}},{"t":{"zh":"請假規定","en":"Absences"},"d":{"zh":"每期最多退 1 堂課（含病假）。\n重病另談；天災人禍停課會退費。","en":"Max. 1 class refunded per session (incl. sick leave).\nSerious illness: case by case. Disaster cancellations are refunded."}}]},"words":{"sub":{"zh":"每堂課 10 個單字、4 個句子，\n分初級組與進階組。","en":"Every class: 10 words and 4 sentences,\nfor Beginner and Advanced groups."},"classes":[{"beg":[{"en":"soccer","zh":"足球"},{"en":"football","zh":"足球"},{"en":"ball","zh":"球"},{"en":"hello","zh":"你好"},{"en":"stop","zh":"停"}],"begS":[{"en":"Hello! My name is ___.","zh":"你好！我的名字是___。"},{"en":"Kick the ball!","zh":"踢球！"}],"adv":[{"en":"rest","zh":"休息"},{"en":"careful","zh":"小心的"},{"en":"injured","zh":"受傷的"},{"en":"break","zh":"休息時間"},{"en":"safe","zh":"安全的"}],"advS":[{"en":"I’m tired. Can I take a rest?","zh":"我累了，可以休息一下嗎？"},{"en":"Are you OK? Let’s tell the coach.","zh":"你還好嗎？我們去告訴教練。"}]},{"beg":[{"en":"shorts","zh":"短褲"},{"en":"socks","zh":"襪子"},{"en":"tired","zh":"累"},{"en":"thirsty","zh":"口渴"},{"en":"hurt","zh":"受傷；痛"}],"begS":[{"en":"I’m thirsty.","zh":"我口渴。"},{"en":"I’m tired.","zh":"我累了。"}],"adv":[{"en":"header","zh":"頭球"},{"en":"shin guards","zh":"護脛"},{"en":"cleats","zh":"足球鞋"},{"en":"ankle","zh":"腳踝"},{"en":"shoulder","zh":"肩膀"}],"advS":[{"en":"Use the inside of your foot.","zh":"用你的腳內側。"},{"en":"Don’t touch the ball with your hands.","zh":"不要用手碰球。"}]},{"beg":[{"en":"kick","zh":"踢"},{"en":"jump","zh":"跳"},{"en":"head","zh":"頭"},{"en":"foot","zh":"腳"},{"en":"knee","zh":"膝蓋"}],"begS":[{"en":"Touch the ball with your foot.","zh":"用你的腳碰球。"},{"en":"Hands up!","zh":"手舉高！"}],"adv":[{"en":"dribble","zh":"帶球"},{"en":"balance","zh":"平衡"},{"en":"control","zh":"控制"},{"en":"greet","zh":"打招呼"},{"en":"stretch","zh":"伸展"}],"advS":[{"en":"Control the ball with your foot.","zh":"用腳控制球。"},{"en":"Let’s warm up before we play.","zh":"我們比賽前先暖身吧。"}]},{"beg":[{"en":"run","zh":"跑"},{"en":"field","zh":"球場"},{"en":"red","zh":"紅色"},{"en":"blue","zh":"藍色"},{"en":"cone","zh":"角錐"}],"begS":[{"en":"Run to the red cone.","zh":"跑到紅色角錐。"},{"en":"What color is it? It’s yellow.","zh":"這是什麼顏色？黃色。"}],"adv":[{"en":"post","zh":"門柱"},{"en":"around","zh":"繞過"},{"en":"between","zh":"在…之間"},{"en":"through","zh":"穿過"},{"en":"quickly","zh":"快速地"}],"advS":[{"en":"Dribble around the yellow cone.","zh":"把球繞過黃色角錐。"},{"en":"Go between the two cones.","zh":"從兩個角錐中間穿過。"}]},{"beg":[{"en":"pass","zh":"傳球"},{"en":"player","zh":"球員"},{"en":"here","zh":"這裡"},{"en":"look","zh":"看"},{"en":"wait","zh":"等"}],"begS":[{"en":"Pass to me!","zh":"傳給我！"},{"en":"Over here!","zh":"這裡！"}],"adv":[{"en":"cross","zh":"傳中"},{"en":"backward","zh":"向後"},{"en":"sideways","zh":"往旁邊"},{"en":"behind","zh":"在…後面"},{"en":"direction","zh":"方向"}],"advS":[{"en":"Move forward, then turn around.","zh":"往前走，然後轉身。"},{"en":"Who is behind you?","zh":"誰在你後面？"}]},{"beg":[{"en":"shoot","zh":"射門"},{"en":"goal","zh":"球門／進球"},{"en":"net","zh":"球網"},{"en":"high","zh":"高"},{"en":"low","zh":"低"}],"begS":[{"en":"Shoot the ball!","zh":"射門！"},{"en":"Goal!","zh":"進球了！"}],"adv":[{"en":"striker","zh":"射手"},{"en":"penalty","zh":"點球"},{"en":"goal kick","zh":"球門球"},{"en":"aim","zh":"瞄準"},{"en":"save","zh":"撲救"}],"advS":[{"en":"Aim for the corner of the goal.","zh":"瞄準球門的角落。"},{"en":"What a great save!","zh":"好棒的撲救！"}]},{"beg":[{"en":"team","zh":"球隊"},{"en":"coach","zh":"教練"},{"en":"captain","zh":"隊長"},{"en":"together","zh":"一起"},{"en":"help","zh":"幫忙"}],"begS":[{"en":"It’s my turn.","zh":"輪到我了。"},{"en":"Good job!","zh":"做得好！"}],"adv":[{"en":"assist","zh":"助攻"},{"en":"tackle","zh":"搶球"},{"en":"defend","zh":"防守"},{"en":"open","zh":"沒人防守的"},{"en":"space","zh":"空間"}],"advS":[{"en":"I’m open! Pass the ball!","zh":"我沒人防守！傳球！"},{"en":"Look up before you pass.","zh":"傳球前先抬頭看。"}]},{"beg":[{"en":"whistle","zh":"哨子"},{"en":"attack","zh":"進攻"},{"en":"in","zh":"界內"},{"en":"out","zh":"出界"},{"en":"hands","zh":"手（手球）"}],"begS":[{"en":"No hands!","zh":"不能用手！"},{"en":"The ball is out!","zh":"球出界了！"}],"adv":[{"en":"foul","zh":"犯規"},{"en":"offside","zh":"越位"},{"en":"free kick","zh":"自由球"},{"en":"throw-in","zh":"界外球"},{"en":"corner","zh":"角球"}],"advS":[{"en":"That’s a foul! It’s a free kick.","zh":"犯規！罰自由球。"},{"en":"Take a corner kick.","zh":"去踢角球。"}]},{"beg":[{"en":"referee","zh":"裁判"},{"en":"goalkeeper","zh":"守門員"},{"en":"match","zh":"賽事"},{"en":"game","zh":"比賽"},{"en":"fair","zh":"公平的"}],"begS":[{"en":"Who is the referee?","zh":"誰是裁判？"},{"en":"Let’s play fair!","zh":"我們要公平比賽！"}],"adv":[{"en":"defender","zh":"後衛"},{"en":"midfielder","zh":"中場球員"},{"en":"forward","zh":"前鋒"},{"en":"yellow card","zh":"黃牌"},{"en":"red card","zh":"紅牌"}],"advS":[{"en":"Who wants to be the goalkeeper?","zh":"誰想當守門員？"},{"en":"Defenders, stay back!","zh":"後衛，留在後面！"}]},{"beg":[{"en":"warm-up","zh":"暖身"},{"en":"practice","zh":"練習"},{"en":"left","zh":"左邊"},{"en":"right","zh":"右邊"},{"en":"turn","zh":"轉"}],"begS":[{"en":"Turn left!","zh":"向左轉！"},{"en":"Kick with your right foot.","zh":"用右腳踢。"}],"adv":[{"en":"substitute","zh":"替補球員"},{"en":"bench","zh":"替補席"},{"en":"partner","zh":"搭檔"},{"en":"encourage","zh":"鼓勵"},{"en":"relay","zh":"接力"}],"advS":[{"en":"Nice try! Let’s do it together.","zh":"不錯喔！我們一起來。"},{"en":"Who is your partner?","zh":"你的搭檔是誰？"}]},{"beg":[{"en":"score","zh":"得分"},{"en":"win","zh":"獲勝"},{"en":"lose","zh":"落敗"},{"en":"one","zh":"一"},{"en":"two","zh":"二"}],"begS":[{"en":"Count to ten!","zh":"數到十！"},{"en":"We have two goals!","zh":"我們進了兩球！"}],"adv":[{"en":"draw","zh":"平手"},{"en":"half-time","zh":"中場休息"},{"en":"full-time","zh":"全場結束"},{"en":"first half","zh":"上半場"},{"en":"second half","zh":"下半場"}],"advS":[{"en":"What’s the score? It’s two to one.","zh":"比數幾比幾？二比一。"},{"en":"It’s a draw!","zh":"平手！"}]},{"beg":[{"en":"uniform","zh":"球衣"},{"en":"jersey","zh":"球衣"},{"en":"cheer","zh":"歡呼"},{"en":"medal","zh":"獎牌"},{"en":"thank you","zh":"謝謝"}],"begS":[{"en":"Good game!","zh":"打得好！"},{"en":"Thank you, coach!","zh":"謝謝教練！"}],"adv":[{"en":"stadium","zh":"體育場"},{"en":"champion","zh":"冠軍"},{"en":"final","zh":"決賽"},{"en":"proud","zh":"驕傲的"},{"en":"certificate","zh":"證書"}],"advS":[{"en":"My favorite part was shooting.","zh":"我最喜歡的部分是射門。"},{"en":"I’m proud of my team.","zh":"我以我的隊伍為榮。"}]}]},"rules":{"sub":{"zh":"家長請詳閱以下說明，\n完成報名只要 4 步驟。","en":"Please read the rules below —\nsigning up takes just 4 steps."},"steps":[{"t":{"zh":"確認本期日期","en":"Check the Dates"},"d":{"zh":"到行事曆確認日期與名額。","en":"See dates on the Calendar."}},{"t":{"zh":"填寫報名表","en":"Fill in the Form"},"d":{"zh":"填寫孩子資料與健康狀況。","en":"Child’s details and health notes."}},{"t":{"zh":"完成繳費","en":"Pay the Fee"},"d":{"zh":"收到確認信後［天數］天內繳費。","en":"Pay within [days] days."}},{"t":{"zh":"收到行前通知","en":"Get Ready"},"d":{"zh":"開課前一週收到行前通知。","en":"Welcome pack, one week before."}}],"fees":[{"k":{"zh":"每堂費用","en":"Per class"},"v":{"zh":"400 元","en":"NT$400"}},{"k":{"zh":"堂數","en":"Classes"},"v":{"zh":"共 12 堂","en":"12 in total"}},{"k":{"zh":"材料費","en":"Materials fee"},"v":{"zh":"500 元","en":"NT$500"}},{"k":{"zh":"每期合計","en":"Total per session"},"v":{"zh":"5,300 元","en":"NT$5,300"}}],"refunds":[{"k":{"zh":"一般請假（含病假）","en":"Absence (incl. sick leave)"},"v":{"zh":"每期最多退 1 堂（400 元）","en":"Max. 1 class refunded (NT$400)"}},{"k":{"zh":"重病","en":"Serious illness"},"v":{"zh":"另行討論","en":"Discussed case by case"}},{"k":{"zh":"天災人禍停課","en":"Disasters & emergencies"},"v":{"zh":"停課的堂數全額退費","en":"Full refund for each cancelled class"}}],"bring":[{"en":"Water","zh":"水壺"},{"en":"Shoes","zh":"運動鞋"},{"en":"Cap","zh":"帽子"},{"en":"Towel","zh":"毛巾"},{"en":"Clothes","zh":"替換衣物"},{"en":"Sunscreen","zh":"防曬"},{"en":"Medicine","zh":"隨身藥物"},{"en":"Soccer Ball","zh":"足球（有的話）"}],"faq":[{"q":{"zh":"孩子完全不會英文可以參加嗎？","en":"My child speaks no English. Can they join?"},"a":{"zh":"可以！分初級與進階兩組，教練會搭配手勢與示範，零基礎也能跟上。","en":"Yes! There are Beginner and Advanced groups, and coaches use gestures and demos."}},{"q":{"zh":"沒有踢過足球也沒關係嗎？","en":"What if my child has never played soccer?"},"a":{"zh":"沒關係，我們從球感遊戲開始，重點是動起來、敢開口。","en":"No problem. We start with ball games — the goal is to move and speak up."}},{"q":{"zh":"請假可以退費嗎？","en":"Is there a refund for missed classes?"},"a":{"zh":"每期最多退一堂課（400 元），病假也算在內；重病請另外與我們聯絡；因天災人禍停課，停課的堂數會退費。","en":"Up to one class (NT$400) per session, sick leave included. For serious illness, please contact us. Classes cancelled by disasters or emergencies are refunded."}},{"q":{"zh":"下雨或颱風怎麼辦？","en":"What happens on rainy or typhoon days?"},"a":{"zh":"下雨改至室內場地；颱風依政府停班停課公告並以 LINE 通知，停課的堂數會退費。","en":"Rainy days move indoors. For typhoons we follow government notices and post on LINE; cancelled classes are refunded."}}],"band":{"t":{"zh":"準備好了嗎？","en":"Ready? Let’s play!"},"d":{"zh":"送出報名即表示同意以上規章。","en":"By signing up, you agree\nto these rules."}},"includes":[{"zh":"教材","en":"Materials"},{"zh":"點心","en":"Snacks"},{"zh":"水費","en":"Water"},{"zh":"隊服","en":"Team uniform"},{"zh":"證書","en":"Certificate"},{"zh":"紀念品","en":"Souvenir"}],"guide":[{"h":{"zh":"營隊簡介","en":"About the Camp"},"items":[{"zh":"對象：5–10 歲的孩子，不需要足球或英文基礎。","en":"Ages 5–10. No soccer or English experience needed."},{"zh":"一個月一期，每週一、三、五上課，共 12 堂。","en":"One-month session: Mon, Wed and Fri, 12 classes in total."},{"zh":"本期日期：2027/7/5（一）– 7/30（五）。","en":"This session: July 5 – July 30, 2027."},{"zh":"上課時間：09:00–12:00。","en":"Class time: 09:00–12:00."},{"zh":"每期名額 16 人，額滿為止。","en":"16 spots per session, first come, first served."}]},{"h":{"zh":"定點集合","en":"Meeting Point"},"items":[{"zh":"不提供到府接送，採定點集合。","en":"We don’t offer door-to-door transport; we meet at a fixed spot."},{"zh":"08:45–09:00 在［集合地點］集合，由老師帶孩子走到球場。","en":"Meet at [meeting point] 08:45–09:00; teachers walk the kids to the field."},{"zh":"下課後老師帶孩子走回集合地點，請家長 12:00–12:15 到場接回。","en":"After class, teachers walk the kids back; please pick them up there 12:00–12:15."},{"zh":"若會晚到、早退或由其他人接回，請事先在 LINE 告知。","en":"If your child will be late, leave early or be picked up by someone else, please tell us on LINE."}]},{"h":{"zh":"費用與退費","en":"Fees & Refunds"},"items":[{"zh":"每堂 400 元 × 12 堂，加材料費 500 元，每期共 5,300 元。","en":"NT$400 × 12 classes plus a NT$500 materials fee: NT$5,300 per session."},{"zh":"費用包含：教材、點心、水費、隊服、證書、紀念品。","en":"Includes materials, snacks, water, team uniform, certificate and a souvenir."},{"zh":"請假（含病假）每期最多退 1 堂（400 元）。","en":"Absences (incl. sick leave): at most 1 class (NT$400) refunded per session."},{"zh":"重病另行討論。","en":"Serious illness is discussed case by case."},{"zh":"因天災人禍停課，停課的堂數全額退費。","en":"Classes cancelled by disasters or emergencies are fully refunded."}]},{"h":{"zh":"請假與天候","en":"Absences & Weather"},"items":[{"zh":"請假請事先在 LINE 告知。","en":"Please report absences on LINE in advance."},{"zh":"下雨時改至［室內場地］上課。","en":"On rainy days, class moves to [indoor venue]."},{"zh":"颱風等天候狀況依政府停班停課公告，當天 07:30 前於 LINE 通知。","en":"For typhoons we follow government closure notices and post on LINE by 07:30."}]},{"h":{"zh":"每次上課要帶","en":"What to Bring"},"items":[{"zh":"水壺、運動鞋、帽子、毛巾、替換衣物、防曬。","en":"Water bottle, sports shoes, cap, towel, spare clothes and sunscreen."},{"zh":"隨身藥物（如有需要）。","en":"Personal medicine, if your child needs it."},{"zh":"足球（有的話再帶）。","en":"A soccer ball, if you have one."},{"zh":"建議在物品上寫上孩子的名字。","en":"Please label your child’s things with their name."}]},{"h":{"zh":"安全與健康","en":"Safety & Health"},"items":[{"zh":"使用適合孩子年齡的安全器材，教練全程看顧。","en":"We use age-appropriate, child-safe equipment, and coaches supervise at all times."},{"zh":"現場備有急救用品，能做基礎傷口處理。","en":"A first-aid kit is on site, and we can give basic first aid."},{"zh":"每堂課有固定的喝水與點心時間。","en":"Every class has set water and snack breaks."},{"zh":"孩子如有過敏或健康狀況，請在報名表上註明。","en":"Please note any allergies or health conditions on the sign-up form."},{"zh":"身體不舒服時請在家休息，並在 LINE 告知。","en":"If your child is unwell, please keep them home and let us know on LINE."}]},{"h":{"zh":"課程與分組","en":"Classes & Groups"},"items":[{"zh":"依程度分為初級組與進階組。","en":"Kids are grouped into Beginner and Advanced levels."},{"zh":"每堂課 10 個單字、4 個句子，可在「英文小教室」複習並聽發音。","en":"Each class covers 10 words and 4 sentences — review them and hear them in the Word Corner."},{"zh":"課後會在 LINE 分享當天學到的內容。","en":"After each class we share what the kids learned on LINE."}]},{"h":{"zh":"照片與隱私","en":"Photos & Privacy"},"items":[{"zh":"網站上的學員只以英文暱稱呈現。","en":"Kids appear on the website by English nickname only."},{"zh":"每位學員有自己的相簿，需輸入密碼才能開啟。","en":"Each child has a password-protected album."},{"zh":"相簿密碼會在行前通知中提供，請勿外流。","en":"The password comes with your welcome pack — please keep it private."}]},{"h":{"zh":"聯絡我們","en":"Contact Us"},"items":[{"zh":"LINE：［LINE ID］","en":"LINE: [LINE ID]"},{"zh":"電話：［電話］","en":"Phone: [phone]"}]}]},"members":{"sub":{"zh":"","en":"Meet the coaches and teachers who\nplay and speak English with your kids!"},"staff":[{"role":{"zh":"總教練＆英文老師","en":"Head Coach & English Teacher"},"name":{"zh":"［姓名］","en":"[Name]"},"bio":{"zh":"［證照／經歷，一句話介紹］","en":"[Licence / experience in one line]"},"c":"g"},{"role":{"zh":"課堂助教","en":"Class Assistant"},"name":{"zh":"［姓名］","en":"[Name]"},"bio":{"zh":"［經歷，一句話介紹］","en":"[Experience in one line]"},"c":"g"},{"role":{"zh":"英文指導","en":"English Instructor"},"name":{"zh":"［姓名］","en":"[Name]"},"bio":{"zh":"［教學背景，一句話介紹］","en":"[Teaching background in one line]"},"c":"b"}],"note":{"zh":"為保護孩子隱私，學員僅以英文暱稱呈現。","en":"Kids appear by English nickname only."},"teams":[{"en":"Lions","zh":"獅子隊","leader":"［姓名］ [Name]","players":"Amy, Ben, Coco, Danny…"},{"en":"Eagles","zh":"老鷹隊","leader":"［姓名］ [Name]","players":"Ella, Finn, Gigi, Henry…"}],"band":{"t":{"zh":"想加入我們的教練團？","en":"Want to join our team?"},"d":{"zh":"招募足球教練、英文助教與志工，\n歡迎聯絡我們。","en":"We are looking for soccer coaches,\nEnglish TAs and volunteers."}}},"album":{"sub":{"zh":"營隊開始後，\n每堂課的照片會更新在這裡。","en":"Photos from every class will be posted\nhere once camp begins."},"note":{"zh":"每位學員都有自己的相簿，\n請輸入密碼開啟。","en":"Each student has their own album —\nenter the password to open it."},"students":[{"name":{"zh":"學員01","en":"Student 01"},"pw":"0000"},{"name":{"zh":"學員02","en":"Student 02"},"pw":"0000"},{"name":{"zh":"學員03","en":"Student 03"},"pw":"0000"},{"name":{"zh":"學員04","en":"Student 04"},"pw":"0000"},{"name":{"zh":"學員05","en":"Student 05"},"pw":"0000"},{"name":{"zh":"學員06","en":"Student 06"},"pw":"0000"},{"name":{"zh":"學員07","en":"Student 07"},"pw":"0000"},{"name":{"zh":"學員08","en":"Student 08"},"pw":"0000"},{"name":{"zh":"學員09","en":"Student 09"},"pw":"0000"},{"name":{"zh":"學員10","en":"Student 10"},"pw":"0000"},{"name":{"zh":"學員11","en":"Student 11"},"pw":"0000"},{"name":{"zh":"學員12","en":"Student 12"},"pw":"0000"},{"name":{"zh":"學員13","en":"Student 13"},"pw":"0000"},{"name":{"zh":"學員14","en":"Student 14"},"pw":"0000"},{"name":{"zh":"學員15","en":"Student 15"},"pw":"0000"},{"name":{"zh":"學員16","en":"Student 16"},"pw":"0000"}]},"foot":{"org":"[主辦單位 Organizer]","phone":"[電話 Phone]","line":"[LINE ID]","addr":"[地址 Address]"},"xmas":true}</script>
+<script id="app-js">
+{
+const TITLE = '足球英文夏令營 Kick &amp; Speak';
+const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">';
+const D = JSON.parse(document.getElementById('site-data').textContent);
+const app = document.getElementById('app');
+let ART = null, cur = 0, saving = false, ask = -1, view = -1, pinErr = false, guideOpen = false;
+const unlocked = {};
+
+const esc = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), D);
+const put = (p, v) => { const ks = p.split('.'); let o = D; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = v; };
+const t = (p, cls, tag) => '<' + (tag || 'span') + ' class="' + (cls || '') + '" data-k="' + p + '">' + esc(get(p)) + '</' + (tag || 'span') + '>';
+const bi = (p, zc, ec) => '<span class="bi">' + t(p + '.zh', zc) + t(p + '.en', 'en ' + (ec || '')) + '</span>';
+const safe = (u) => (/^https:\/\/./.test(u || '') ? esc(u) : '#');
+const PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+const eb = (id) => '<button class="eb" type="button" data-edit="' + id + '">' + PEN + '<span>編輯 Edit</span></button>';
+const spk = (text) => '<button class="spk" type="button" data-say="' + esc(text) + '" aria-label="播放發音 Play sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13233A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>';
+const sec = (id, kicker, title, body, extra) => '<section class="wrap" data-sec="' + id + '"><div class="hd"><div><span class="k">' + kicker + '</span><h2 class="h2">' + title + '</h2>' + (extra || '') + '</div>' + eb(id) + '</div>' + body + '</section>';
+const btn = (href, p, cls) => '<a class="btn ' + cls + '" href="' + href + '">' + t(p + '.zh', '', 'b') + t(p + '.en', '', 'small') + '</a>';
+const band = (id, p, href, label, cls, bg, extra) => '<section class="wrap" data-sec="' + id + '"><div class="band" style="background:' + bg + '"><div class="bi" style="gap:4px"><h2 class="h2" style="font-size:28px" data-k="' + p + '.t.zh">' + esc(get(p + '.t.zh')) + '</h2>' + t(p + '.t.en', 'disp', 'span').replace('class="disp"', 'class="disp" style="font-size:22px"') + t(p + '.d.zh', '', 'p').replace('<p ', '<p style="margin:6px 0 0" ') + t(p + '.d.en', 'en', 'p').replace('<p ', '<p style="margin:0;color:#13233A" ') + (extra || '') + '</div><div class="row"><a class="btn ' + cls + '" href="' + href + '"><b>' + label[0] + '</b><small>' + label[1] + '</small></a>' + eb(id) + '</div></div></section>';
+const hero = (id, kicker, zh, p) => '<section class="hero dark" data-sec="' + id + '">' + SNOW() + '<div class="in"><div class="bi" style="gap:8px"><span class="disp" style="font-size:22px">' + kicker + '</span><h1>' + zh + '</h1>' + t(p + '.zh', '', 'p').replace('<p ', '<p style="margin:0;font-size:18px" ') + t(p + '.en', 'en', 'p').replace('<p ', '<p style="margin:0;font-size:17px" ') + '</div>' + eb(id) + '</div></section>';
+const cls2 = (n) => String(n).padStart(2, '0');
+
+const XHAT = '<g class="hat" transform="rotate(16 28 6)"><path d="M17 11 L35 11 L29 -9 Z" fill="#C8102E"/><rect x="15" y="9" width="22" height="5.5" rx="2.75" fill="#fff"/><circle cx="29" cy="-9" r="3.2" fill="#fff"/></g>';
+const SNOW = () => (D.xmas ? '<div class="snow" aria-hidden="true"></div><div class="snow s2" aria-hidden="true"></div><svg class="drift" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V24C120 10 240 30 380 20S640 6 800 22S1060 32 1200 16V40Z" fill="#F7FBF4"/></svg>' : '');
+const TREE = (x, s, c) => '<g transform="translate(' + x + ' 0) scale(' + s + ')"><rect x="-6" y="150" width="12" height="18" fill="#7A4A1E"/><path d="M0 20L44 80H-44Z" fill="' + c + '"/><path d="M0 55L54 120H-54Z" fill="' + c + '"/><path d="M0 90L64 155H-64Z" fill="' + c + '"/><circle cx="-18" cy="72" r="5" fill="#C8102E"/><circle cx="20" cy="104" r="5" fill="#FFC233"/><circle cx="-26" cy="132" r="5" fill="#FFC233"/><circle cx="30" cy="140" r="5" fill="#C8102E"/><circle cx="4" cy="118" r="4" fill="#fff"/><path d="M0 4l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#FFC233"/></g>';
+const TREES = () => (D.xmas ? '<svg class="trees" viewBox="-80 0 330 170" aria-hidden="true">' + TREE(160, .75, '#0F5C33') + TREE(0, 1, '#134E2E') + TREE(90, .62, '#176B3D') + '</svg>' : '');
+const FLAKE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>';
+const CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const INFO = ['<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', '<path d="M17.5 17H7a5 5 0 1 1 1.3-9.8A6 6 0 0 1 19.5 9 4 4 0 0 1 17.5 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/>', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 14l4 4M14 14l-4 4"/>'];
+const acc = (p, icon, extra, multi) => '<div class="card gain acc' + extra + '"><div class="acch" role="button" tabindex="0" aria-expanded="false"><svg class="gi" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg>' +
+  '<span class="gt">' + t(p + '.t.zh', 'gz') + t(p + '.t.en', 'en ge') + '</span>' + CHEV + '</div><div class="accb">' + t(p + '.d.zh', multi ? 'pre' : 'one') + t(p + '.d.en', multi ? 'en pre ged' : 'en one ged') + '</div></div>';
+const SEG = (items) => '<div class="seg" role="tablist">' + items.map((x, i) => '<button type="button" role="tab" data-swto="' + i + '" aria-selected="' + (i === 0) + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></button>').join('') + '</div>';
+const PAGES = [['home', '首頁', 'Home'], ['calendar', '行事曆', 'Calendar'], ['words', '英文小教室', 'Word Corner'], ['rules', '報名規章', 'How to Join'], ['members', '成員名單', 'Our Team'], ['album', '相簿', 'Album']];
+const IG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
+const TH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>';
+
+function header(page) {
+  const nav = PAGES.map((x) => '<a class="nl' + (x[0] === page ? ' on' : '') + '" href="#' + x[0] + '"' + (x[0] === page ? ' aria-current="page"' : '') + '><b>' + x[1] + '</b><small>' + x[2] + '</small></a>').join('');
+  return '<div class="top dark" data-sec="top"><div class="in"><span class="flw" style="color:#D7EFDF">追蹤我們 <span style="font-family:Nunito,sans-serif">Follow us</span></span>' +
+    '<a href="' + safe(D.social.ig) + '" target="_blank" rel="noopener">' + IG + 'Instagram</a><a href="' + safe(D.social.th) + '" target="_blank" rel="noopener">' + TH + 'Threads</a>' + eb('top') +
+    '<div class="eo" style="flex-basis:100%;justify-content:flex-end;margin:0 0 8px">IG 連結：' + t('social.ig') + '　Threads 連結：' + t('social.th') + '</div></div></div>' +
+    '<header class="main"><div class="in"><a class="logo" href="#home"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="overflow:visible"><circle cx="22" cy="22" r="20" fill="#1F8A4C"/><circle cx="22" cy="22" r="13" fill="#fff"/><polygon points="22,14 29,19 26,27 18,27 15,19" fill="#13233A"/>' + (D.xmas ? XHAT : '') + '</svg>' +
+    '<span class="bi" style="gap:0;line-height:1.15"><span class="disp" style="font-size:22px;color:#1F8A4C">Kick &amp; Speak</span><span style="font-size:13px;font-weight:700">足球英文夏令營</span></span></a>' +
+    '<a class="nl su" href="#rules"><b>立即報名</b><small>Sign Up</small></a></div></header><div class="navbar"><nav class="in nav" id="tabs" aria-label="主選單 Main">' + nav + '</nav></div>';
+}
+function footer() {
+  return '<footer class="dark" data-sec="foot"><div class="in"><div class="row" style="align-items:flex-start;gap:24px 64px;font-size:15px;line-height:1.8"><div class="bi"><span class="disp" style="font-size:22px;color:#fff">Kick &amp; Speak</span><span>足球英文夏令營</span>' + t('foot.org') + (D.xmas ? '<span class="xg"><span style="font-family:Nunito,sans-serif">Season&#39;s Greetings</span> · 佳節愉快</span>' : '') + '</div>' +
+    '<div class="bi">' + t('foot.phone') + '<span>LINE: ' + t('foot.line') + '</span>' + t('foot.addr') + '</div></div>' + eb('foot') + '</div></footer>';
+}
+
+const GAIN = ['<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>', '<circle cx="12" cy="12" r="10"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', '<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/>', '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>', '<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M12 18s-3.5-2-3.5-4.2A1.9 1.9 0 0 1 12 12.6a1.9 1.9 0 0 1 3.5 1.2C15.5 16 12 18 12 18z"/>'];
+const ICONS = ['<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/>', '<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/>', '<path d="M12 2.7s6.5 7 6.5 11.8a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><path d="M9 15a3 3 0 0 0 3 3"/>', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'];
+
+function home() {
+  const h = D.home;
+  return '<section class="hero dark" data-sec="home.hero">' + SNOW() + '<div class="in">' + TREES() + '<div class="bi" style="gap:24px;align-items:flex-start">' + (D.xmas ? '<span class="xpill">' + FLAKE + 'Merry Christmas!</span>' : '') + '<span class="bi" style="gap:4px">' + t('home.title.zh', '', 'h1') + t('home.title.en', 'disp') + '</span>' +
+    '<div class="row hbtn">' + btn('#rules', 'home.cta1', 'by') + btn('#calendar', 'home.cta2', 'bo') + '</div></div>' + eb('home.hero') + '</div></section>' +
+    sec('home.info', 'Camp Info', '營隊資訊', '<div class="g4 facts">' + h.facts.map((f, i) => '<div class="card pad fact"><span class="lbl bi">' + t('home.facts.' + i + '.k.zh') + t('home.facts.' + i + '.k.en', 'en') + '</span><span class="fv bi">' + t('home.facts.' + i + '.v.zh', 'big') + t('home.facts.' + i + '.v.en', 'en') + '</span></div>').join('') + '</div>') +
+    sec('home.gain', 'What Kids Gain', '孩子可以得到什麼？', '<div class="g3 accs">' + h.gain.map((g, i) => acc('home.gain.' + i, GAIN[i % 6], '')).join('') + '</div>') +
+    sec('home.words', 'Soccer Words', '足球英文小教室', '<div class="bi" style="gap:16px"><span class="tag tg">第 1 堂・初級組　<span class="en" style="color:inherit">Class 01 · Beginner</span></span><div class="g5 sw cards">' +
+      D.words.classes[0].beg.map((w, i) => '<div class="card wc"><span class="bi">' + t('words.classes.0.beg.' + i + '.en', 'disp') + t('words.classes.0.beg.' + i + '.zh', '', 'span').replace('class=""', 'style="font-size:15px;color:#4A5A6E"') + '</span>' + spk(w.en) + '</div>').join('') +
+      '</div><a class="btn bg" href="#words" style="align-self:flex-start"><b style="font-size:16px">看今天全部單字與句子</b><small>See all words &amp; sentences →</small></a></div>') +
+    sec('home.parents', 'For Parents', '給家長的安心說明', '<div class="g3 accs">' + h.parents.map((g, i) => acc('home.parents.' + i, ICONS[i % 6], i < 3 ? ' safe' : '')).join('') + '</div>') +
+    band('home.band', 'home.band', '#rules', ['查看報名規章', 'Read the Rules'], 'bn', '#FFC233');
+}
+
+function calendar() {
+  const s = 'calendar.session';
+  let n = 0;
+  const rows = D.calendar.weeks.map((w, wi) => '<div class="wrow"><div class="wk"><span class="disp" style="font-size:16px;color:#FFC233">Week ' + (wi + 1) + '</span>' + t('calendar.weeks.' + wi + '.theme', 'disp').replace('class="disp"', 'class="disp" style="font-size:22px;line-height:1.1"') + '</div>' +
+    w.classes.map((c, ci) => { n += 1; const p = 'calendar.weeks.' + wi + '.classes.' + ci; return '<div class="card cl' + (n === 12 ? ' hot' : '') + '"><span style="font-size:13px;font-weight:700;color:#4A5A6E">第 ' + n + ' 堂 Class ' + cls2(n) + '・' + t(p + '.date') + '</span>' + t(p + '.en', 'disp').replace('class="disp"', 'class="disp" style="font-size:20px;line-height:1.2"') + t(p + '.zh') + '</div>'; }).join('') + '</div>').join('');
+  return hero('calendar.hero', 'Calendar', '行事曆', 'calendar.sub') +
+    sec('calendar.session', 'This Session', '本期資訊', '<div class="card row" style="border:2px solid #1F8A4C;padding:28px 32px;gap:24px 32px"><div class="bi" style="flex:1 1 260px;gap:6px"><span class="row" style="gap:12px"><span style="font-size:26px;font-weight:900">' + t(s + '.name.zh') + ' ' + t(s + '.name.en', 'disp') + '</span><span class="tag ty">' + t(s + '.status.zh') + ' ' + t(s + '.status.en') + '</span></span>' +
+      t(s + '.range.zh', '', 'span').replace('class=""', 'style="color:#4A5A6E"') + t(s + '.range.en', 'en') + '</div>' +
+      D.calendar.session.stats.map((x, i) => '<div class="bi sstat" style="gap:4px"><span style="font-size:14px;color:#4A5A6E">' + t(s + '.stats.' + i + '.k.zh') + ' ' + t(s + '.stats.' + i + '.k.en', 'en') + '</span>' + t(s + '.stats.' + i + '.v.zh', 'big').replace('class="big"', 'class="big" style="font-size:20px"') + t(s + '.stats.' + i + '.v.en', 'en') + '</div>').join('') + '</div>') +
+    sec('calendar.plan', 'Class Plan', '本期課程表', SEG([['第 1 週', 'Week 1'], ['第 2 週', 'Week 2'], ['第 3 週', 'Week 3'], ['第 4 週', 'Week 4']]) + '<div class="plan sw panes"><span class="hdr"></span><span class="hdr" style="font-weight:700;color:#4A5A6E">週一 <span class="en">Monday</span></span><span class="hdr" style="font-weight:700;color:#4A5A6E">週三 <span class="en">Wednesday</span></span><span class="hdr" style="font-weight:700;color:#4A5A6E">週五 <span class="en">Friday</span></span>' + rows + '</div>') +
+    sec('calendar.info', 'Good to Know', '上課須知', '<div class="g3 accs">' + D.calendar.info.map((x, i) => acc('calendar.info.' + i, INFO[i % 3], '', true)).join('') + '</div>');
+}
+
+function group(key, zh, en, tagc, light) {
+  const base = 'words.classes.' + cur + '.';
+  const c = D.words.classes[cur];
+  const sk = key === 'beg' ? 'begS' : 'advS';
+  return '<div class="card bi grp" style="padding:28px;gap:16px" data-sec="words.' + key + '"><div class="hd" style="margin:0;align-items:center"><span class="tag ' + tagc + '" style="font-size:20px;font-weight:900;padding:8px 18px">' + zh + ' <span style="font-family:Nunito,sans-serif">' + en + '</span></span>' + eb('words.' + key) + '</div>' +
+    '<span style="font-size:17px;font-weight:900">單字 <span class="en">Words</span></span>' +
+    c[key].map((w, i) => '<div class="wl"><span class="disp" style="color:#4A5A6E">' + (i + 1) + '</span>' + t(base + key + '.' + i + '.en', 'disp').replace('class="disp"', 'class="disp" style="font-size:24px;line-height:1.2"') + t(base + key + '.' + i + '.zh') + spk(w.en) + '</div>').join('') +
+    '<span style="font-size:17px;font-weight:900;margin-top:12px">句子 <span class="en">Sentences</span></span>' +
+    c[sk].map((s, i) => '<div class="sn" style="background:' + light + '"><span class="bi" style="flex:1;gap:4px">' + t(base + sk + '.' + i + '.en', 'en').replace('class="en"', 'class="en" style="font-weight:700;font-size:18px;color:#13233A;line-height:1.4"') + t(base + sk + '.' + i + '.zh', '', 'span').replace('class=""', 'style="font-size:15px;color:#4A5A6E"') + '</span>' + spk(s.en) + '</div>').join('') + '</div>';
+}
+function words() {
+  const all = [];
+  D.calendar.weeks.forEach((w, wi) => w.classes.forEach((c) => all.push({ week: wi + 1, theme: w.theme, c: c })));
+  const a = all[cur];
+  return hero('words.hero', 'Soccer Word Corner', '足球英文小教室', 'words.sub') +
+    '<section class="wrap"><div class="hd"><div><span class="k">Choose a Class</span><h2 class="h2">選擇課堂</h2></div></div><div class="chips" role="group" aria-label="課堂 Class">' +
+    all.map((x, i) => '<button class="chip" type="button" data-cls="' + i + '" aria-pressed="' + (i === cur) + '"><span class="disp" style="font-size:17px;line-height:1.1">Class ' + cls2(i + 1) + '</span><span style="font-size:12px">第 ' + (i + 1) + ' 堂</span></button>').join('') +
+    '</div><div class="card row" style="margin-top:16px;padding:16px 20px;gap:8px 16px"><span class="disp" style="font-size:20px;color:#1F8A4C">Week ' + a.week + ' · ' + esc(a.theme) + '</span><span class="disp" style="font-size:20px">' + esc(a.c.en) + '</span><span style="font-weight:700">' + esc(a.c.zh) + '</span><span style="margin-left:auto;color:#4A5A6E">' + esc(a.c.date) + '</span></div></section>' +
+    '<section class="wrap">' + SEG([['初級組', 'Beginner'], ['進階組', 'Advanced']]) + '<div class="g2 sw panes">' + group('beg', '初級組', 'Beginner', 'tg', '#F2F9F4') + group('adv', '進階組', 'Advanced', 'tb', '#F2F6FC') + '</div></section>';
+}
+
+function table(p, zh, en) {
+  return '<div class="card" style="padding:28px 32px"><h3 style="margin:0 0 8px;font-size:22px;font-weight:900">' + zh + ' <span class="en" style="font-size:18px">' + en + '</span></h3>' +
+    get(p).map((r, i) => '<div class="tr">' + bi(p + '.' + i + '.k') + '<span class="v">' + t(p + '.' + i + '.v.zh') + t(p + '.' + i + '.v.en', 'en').replace('class="en"', 'class="en" style="font-size:14px"') + '</span></div>').join('') + '</div>';
+}
+function rules() {
+  const R = D.rules;
+  return hero('rules.hero', 'How to Join', '報名規章', 'rules.sub') +
+    sec('rules.steps', 'Sign-up Steps', '報名流程', '<div class="g4 sw cards">' + R.steps.map((s, i) => '<div class="card pad bi" style="gap:8px"><span class="disp" style="width:44px;height:44px;border-radius:999px;background:#1F8A4C;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</span>' +
+      t('rules.steps.' + i + '.t.zh', '', 'span').replace('class=""', 'style="font-size:20px;font-weight:900;margin-top:4px"') + t('rules.steps.' + i + '.t.en', 'en').replace('class="en"', 'class="en" style="font-weight:700;color:#1F8A4C"') +
+      t('rules.steps.' + i + '.d.zh', 'stepd', 'span').replace('class="stepd"', 'class="stepd" style="font-size:15px;line-height:1.6"') + t('rules.steps.' + i + '.d.en', 'en stepd').replace('class="en stepd"', 'class="en stepd" style="font-size:14px"') + '</div>').join('') + '</div>') +
+    sec('rules.fees', 'Fees &amp; Refunds', '費用與退費', SEG([['費用說明', 'Fees'], ['退費規定', 'Refunds']]) + '<div class="g2 sw panes">' + table('rules.fees', '費用說明', 'Fees') + table('rules.refunds', '退費規定', 'Refunds') + '</div>' +
+      '<div class="card" style="padding:28px 32px;margin-top:24px"><h3 style="margin:0 0 16px;font-size:22px;font-weight:900">費用包含 <span class="en" style="font-size:18px">Fee Includes</span></h3><div class="inc">' +
+      R.includes.map((x, i) => '<div class="bi" style="background:#E6F4EA;border-radius:16px;padding:16px 8px;align-items:center;text-align:center">' + t('rules.includes.' + i + '.zh', '', 'span').replace('class=""', 'style="font-size:17px;font-weight:900"') + t('rules.includes.' + i + '.en', 'en').replace('class="en"', 'class="en" style="font-size:14px"') + '</div>').join('') + '</div></div>') +
+    sec('rules.bring', 'What to Bring', '每次上課要帶什麼？', '<div class="bring">' + R.bring.map((b, i) => '<div class="bi" style="background:#FFF4D6;border-radius:20px;padding:20px 12px;align-items:center;justify-content:center;text-align:center;min-height:112px">' + t('rules.bring.' + i + '.en', 'disp').replace('class="disp"', 'class="disp" style="font-size:22px;line-height:1.2"') + t('rules.bring.' + i + '.zh', '', 'span').replace('class=""', 'style="font-size:15px;color:#4A5A6E"') + (b.note ? t('rules.bring.' + i + '.note', 'en').replace('class="en"', 'class="en" style="font-size:13px"') : '') + '</div>').join('') + '</div>') +
+    sec('rules.faq', 'FAQ', '常見問題', '<div class="bi" style="gap:12px">' + R.faq.map((f, i) => '<details class="card"' + (i === 0 ? ' open' : '') + ' style="border-radius:16px"><summary>' + bi('rules.faq.' + i + '.q', '', '').replace('<span class="bi">', '<span class="bi" style="font-size:18px;font-weight:700">') + '</summary><div class="bi" style="padding:0 24px 20px;gap:4px">' +
+      t('rules.faq.' + i + '.a.zh', '', 'p').replace('class=""', 'style="margin:0;line-height:1.7"') + t('rules.faq.' + i + '.a.en', 'en', 'p').replace('class="en"', 'class="en" style="margin:0;font-size:15px"') + '</div></details>').join('') + '</div>') +
+    band('rules.band', 'rules.band', safe(D.formUrl), ['填寫報名表', 'Fill in the Form'], 'bn', '#FFC233', '<span class="eo">報名表連結 Form link：' + t('formUrl') + '</span>') +
+    '<section class="wrap" data-sec="rules.guide"><div class="hd"><div><span class="k">Parent Handbook</span><h2 class="h2">家長說明書</h2></div>' + eb('rules.guide') + '</div>' +
+      '<div class="card row" style="padding:20px 24px;justify-content:space-between"><span class="bi"><span style="font-size:17px;font-weight:900">報名前請先閱讀</span><span class="en" style="font-size:14px">Please read before signing up</span></span>' +
+      '<button class="btn bn" type="button" data-guide style="min-height:48px;padding:6px 24px"><b style="font-size:16px">開啟說明書</b><small>Open Handbook</small></button></div>' +
+      (guideOpen ? '<div class="ov gov"><div class="dlg gdlg" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="ghd"><span class="bi"><span id="gt" style="font-size:20px;font-weight:900">家長說明書</span><span class="en" style="font-size:14px">Parent Handbook</span></span><span class="row" style="gap:8px">' + eb('rules.guide') +
+        '<button class="gx" type="button" data-gclose aria-label="關閉 Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div><div class="gbody">' +
+        D.rules.guide.map((g, i) => '<div class="gs"><div class="gh"><span class="gn disp">' + cls2(i + 1) + '</span>' + bi('rules.guide.' + i + '.h').replace('<span class="bi">', '<span class="bi" style="font-size:18px;font-weight:900">') + '</div><ul>' +
+        g.items.map((x, k) => '<li>' + bi('rules.guide.' + i + '.items.' + k).replace('class="en "', 'class="en" style="font-size:14px"') + '</li>').join('') + '</ul></div>').join('') + '</div></div></div>' : '') + '</section>';
+}
+
+function members() {
+  const M = D.members;
+  return hero('members.hero', 'Meet the Team', '成員名單', 'members.sub') +
+    sec('members.staff', 'Coaches &amp; Teachers', '教練與老師', '<div class="g3">' + M.staff.map((s, i) => { const p = 'members.staff.' + i; return '<div class="card pad bi" style="gap:10px"><span class="tag rtag ' + (s.c === 'b' ? 'tb' : 'tg') + '">' + t(p + '.role.zh') + ' ' + t(p + '.role.en') + '</span>' +
+      '<span style="font-size:22px;font-weight:900">' + t(p + '.name.zh') + ' ' + t(p + '.name.en', 'en').replace('class="en"', 'class="en" style="font-size:18px"') + '</span>' + t(p + '.bio.zh', '', 'span').replace('class=""', 'style="font-size:15px;line-height:1.6"') + t(p + '.bio.en', 'en').replace('class="en"', 'class="en" style="font-size:14px"') + '</div>'; }).join('') + '</div>') +
+    sec('members.teams', 'Teams', '隊伍介紹', '<div class="bi tnote">' + t('members.note.zh') + t('members.note.en', 'en') + '</div><div class="g2">' + M.teams.map((m, i) => { const p = 'members.teams.' + i; return '<div class="card" style="overflow:hidden"><div class="row" style="background:' + (i ? '#2F6FC7' : '#C9541E') + ';color:#fff;padding:24px 28px;gap:12px;align-items:baseline">' + t(p + '.en', 'disp').replace('class="disp"', 'class="disp" style="font-size:32px;line-height:1"') + t(p + '.zh', '', 'span').replace('class=""', 'style="font-size:18px;font-weight:700"') + '</div>' +
+      '<div class="bi" style="padding:24px 28px;gap:14px"><div class="row" style="align-items:baseline;gap:12px"><span style="width:150px;color:#4A5A6E">小隊長 <span class="en">Team Leader</span></span>' + t(p + '.leader', '', 'span').replace('class=""', 'style="font-weight:700"') + '</div>' +
+      '<div class="row" style="align-items:baseline;gap:12px"><span style="width:150px;color:#4A5A6E">隊員 <span class="en">Players</span></span>' + t(p + '.players') + '</div></div></div>'; }).join('') + '</div>') +
+    band('members.band', 'members.band', '#home', ['聯絡我們', 'Contact Us'], 'bn', '#E8F0FB');
+}
+
+function album() {
+  const S = D.album.students;
+  if (view >= 0 && unlocked[view]) {
+    const p = 'album.students.' + view;
+    return hero('album.hero', 'Photo Album', '相簿', 'album.sub') +
+      '<section class="wrap"><button class="btn bg" type="button" data-back style="min-height:48px;padding:6px 24px"><b style="font-size:16px">← 返回相簿目錄</b><small>Back to all albums</small></button>' +
+      '<div class="hd" style="margin-top:32px"><div><span class="k">' + esc(S[view].name.en) + '</span><h2 class="h2">' + esc(S[view].name.zh) + '</h2></div></div>' +
+      '<div class="card bi" style="padding:48px 24px;align-items:center;text-align:center;gap:6px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>' +
+      '<span style="font-size:18px;font-weight:900">目前還沒有照片</span><span class="en">No photos yet — they will appear here after class.</span></div></section>';
+  }
+  const folders = S.map((x, i) => '<div class="card bi" style="padding:20px;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' +
+    '<span class="bi">' + t('album.students.' + i + '.name.zh', '', 'span').replace('class=""', 'style="font-size:20px;font-weight:900"') + t('album.students.' + i + '.name.en', 'en') + '</span>' +
+    '<span class="eo" style="margin:0">密碼 Password：' + t('album.students.' + i + '.pw') + '</span>' +
+    '<button class="btn ' + (unlocked[i] ? 'by' : 'bn') + '" type="button" data-stu="' + i + '" style="min-height:48px;padding:6px 12px;width:100%"><b style="font-size:15px">' + (unlocked[i] ? '開啟相簿' : '輸入密碼') + '</b><small>' + (unlocked[i] ? 'Open album' : 'Enter password') + '</small></button></div>').join('');
+  let dlg = '';
+  if (ask >= 0) {
+    dlg = '<div class="ov" data-close><form class="dlg bi" id="pwform" style="gap:14px" role="dialog" aria-modal="true" aria-labelledby="dlgt"><h2 id="dlgt" class="h2" style="font-size:24px">' + esc(S[ask].name.zh) + ' <span class="en" style="font-size:18px">' + esc(S[ask].name.en) + '</span></h2>' +
+      '<label for="pin" style="font-weight:700">請輸入密碼 <span class="en">Enter password</span></label><input id="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">' +
+      '<span class="err" id="pinerr" role="alert">' + (pinErr ? '密碼錯誤，請再試一次 Wrong password' : '') + '</span>' +
+      '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><button class="btn bg" type="button" data-cancel style="min-height:48px;padding:6px 12px"><b style="font-size:16px">取消</b><small>Cancel</small></button><button class="btn bn" type="submit" style="min-height:48px;padding:6px 12px"><b style="font-size:16px">確認</b><small>Open</small></button></div></form></div>';
+  }
+  return hero('album.hero', 'Photo Album', '相簿', 'album.sub') +
+    sec('album.list', 'Albums', '相簿目錄', '<div class="card row" style="padding:20px 24px;margin-bottom:24px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' + bi('album.note').replace('<span class="bi">', '<span class="bi anote">') + '</div><div class="fold">' + folders + '</div>') + dlg;
+}
+
+const VIEWS = { home: home, calendar: calendar, words: words, rules: rules, members: members, album: album };
+function page() { const h = location.hash.replace('#', ''); return VIEWS[h] ? h : 'home'; }
+function render(keepScroll) {
+  if (document.querySelector('.editing')) return;
+  const p = page();
+  app.innerHTML = header(p) + '<main>' + VIEWS[p]() + '</main>' + footer();
+  if (!('speechSynthesis' in window)) document.body.classList.add('no-tts');
+  document.body.style.overflow = guideOpen ? 'hidden' : '';
+  document.body.classList.toggle('xmas', !!D.xmas);
+  document.querySelectorAll('.sw.panes').forEach((sw) => {
+    const seg = sw.parentElement.querySelector('.seg'); if (!seg) return;
+    sw.addEventListener('scroll', () => { const i = Math.round(sw.scrollLeft / (sw.clientWidth + 12)); seg.querySelectorAll('[data-swto]').forEach((b, k) => b.setAttribute('aria-selected', String(k === i))); }, { passive: true });
+  });
+  if (!keepScroll) window.scrollTo(0, 0);
+  const tabs = document.getElementById('tabs'), on = tabs && tabs.querySelector('.on');
+  if (on) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
+}
+
+function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 2600); }
+
+function buildDoc() {
+  const css = document.getElementById('css').textContent;
+  const js = document.getElementById('app-js').textContent;
+  const end = '<' + '/script>';
+  return '<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + TITLE + '</title>\n' + FONTS +
+    '\n<style id="css">' + css + '</style>\n</head>\n<body>\n<div id="app"></div>\n<div id="toast" role="status" aria-live="polite"></div>\n<script id="site-data" type="application/json">' +
+    JSON.stringify(D).replace(/</g, '\\u003c') + end + '\n<script id="app-js">' + js + end + '\n</body>\n</html>\n';
+}
+
+async function finish(secEl) {
+  let changed = false;
+  secEl.querySelectorAll('[data-k]').forEach((el) => {
+    const v = el.innerText.replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    if (v !== String(get(el.dataset.k))) { put(el.dataset.k, v); changed = true; }
+    el.removeAttribute('contenteditable');
+  });
+  secEl.classList.remove('editing');
+  secEl.querySelectorAll('[data-edit] span').forEach((x) => { x.textContent = '編輯 Edit'; });
+  if (!changed) { render(true); return; }
+  if (!ART || saving) { render(true); return; }
+  saving = true;
+  toast('儲存中… Saving…');
+  try { await ART.publish(buildDoc()); toast('已儲存 Saved'); }
+  catch (err) {
+    const c = err && err.code;
+    if (c === 'not_granted' || c === 'not_writer') { document.body.classList.remove('admin'); toast('沒有編輯權限 No permission to edit'); }
+    else if (c !== 'conflict') toast('儲存失敗，請再試一次 Save failed');
+  }
+  saving = false;
+  render(true);
+}
+
+document.addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-edit]');
+  if (ed) {
+    let s = ed.closest('[data-sec]');
+    if (s.classList.contains('editing')) { finish(s); return; }
+    if (s.dataset.sec === 'rules.guide' && !guideOpen) { guideOpen = true; render(true); s = document.querySelector('[data-sec="rules.guide"]'); }
+    s.classList.add('editing');
+    s.querySelectorAll('[data-edit] span').forEach((x) => { x.textContent = '完成 Done'; });
+    s.querySelectorAll('[data-k]').forEach((el) => el.setAttribute('contenteditable', 'plaintext-only'));
+    const first = s.querySelector('[data-k]'); if (first) first.focus();
+    return;
+  }
+  if (e.target.closest('.editing a, .editing summary')) { if (e.target.closest('[data-k]')) e.preventDefault(); }
+  if (e.target.closest('[data-guide]')) { if (!document.querySelector('.editing')) { guideOpen = true; render(true); } return; }
+  if (e.target.closest('[data-gclose]') || e.target.matches('.gov')) { if (document.querySelector('.editing')) { toast('請先按完成 Press Done first'); return; } guideOpen = false; render(true); return; }
+  if (!document.querySelector('.editing')) {
+    const st = e.target.closest('[data-stu]');
+    if (st) { const i = +st.dataset.stu; if (unlocked[i]) { view = i; render(false); } else { ask = i; pinErr = false; render(true); focusPin(); } return; }
+    if (e.target.closest('[data-cancel]') || e.target.matches('.ov')) { ask = -1; render(true); return; }
+    if (e.target.closest('[data-back]')) { view = -1; render(false); return; }
+  }
+  const ah = e.target.closest('.acch');
+  if (ah && !ah.closest('.editing')) { const c = ah.parentElement; const o = !c.classList.contains('open'); c.classList.toggle('open', o); ah.setAttribute('aria-expanded', String(o)); return; }
+  const sb = e.target.closest('[data-swto]');
+  if (sb) { const sw = sb.closest('section').querySelector('.sw.panes'); if (sw) sw.scrollTo({ left: sw.clientWidth * +sb.dataset.swto + 12 * +sb.dataset.swto, behavior: 'smooth' }); return; }
+  const ch = e.target.closest('[data-cls]');
+  if (ch) { if (document.querySelector('.editing')) { toast('請先按完成 Press Done first'); return; } cur = +ch.dataset.cls; render(true); return; }
+  const say = e.target.closest('[data-say]');
+  if (say && 'speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(say.dataset.say.replace(/_+/g, ' blank ')); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.speak(u); } catch (err) { /* ignore */ }
+  }
+});
+function focusPin() { const p = document.getElementById('pin'); if (p) p.focus(); }
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'pwform') return;
+  e.preventDefault();
+  const v = document.getElementById('pin').value.trim();
+  if (ask >= 0 && v === String(D.album.students[ask].pw).trim()) { unlocked[ask] = true; view = ask; ask = -1; render(false); }
+  else { pinErr = true; render(true); focusPin(); }
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('acch') && !e.target.closest('.editing')) { e.preventDefault(); e.target.click(); return; }
+  if (e.key === 'Escape' && ask >= 0) { ask = -1; render(true); return; }
+  if (e.key === 'Escape' && guideOpen && !document.querySelector('.editing')) { guideOpen = false; render(true); return; }
+  if (e.key === 'Enter' && e.target.closest && e.target.closest('summary [data-k]')) e.stopPropagation();
+});
+window.addEventListener('hashchange', () => {
+  if (document.querySelector('.editing')) { toast('請先按完成 Press Done first'); return; }
+  ask = -1; view = -1; guideOpen = false;
+  render(false);
+});
+render(false);
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('artifact').then((a) => { if (a) { ART = a; document.body.classList.add('admin'); } }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
